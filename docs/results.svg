@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 484" width="880" height="484" role="img" aria-label="Five experiments, each with a protection off and then on">
+<style>text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}.t{font-size:15px;font-weight:600}.h{font-size:13px;font-weight:600}.s{font-size:12px;fill:#57606a}.v{font-size:12.5px;font-weight:600}</style>
+<rect width="880" height="484" rx="10" fill="#ffffff"/>
+<text x="24" y="30" class="t">What each protection is worth: the same load with it off and on</text>
+<text x="24" y="78" class="h">Provider outage</text>
+<text x="24" y="96" class="s">requests failed</text>
+<rect x="250" y="62" width="380.0" height="20" rx="3" fill="#D55E00"/>
+<text x="638.0" y="77" class="v">300</text>
+<text x="700.0" y="77" class="s">one provider, no gateway</text>
+<rect x="250" y="90" width="2.0" height="20" rx="3" fill="#009E73"/>
+<text x="260.0" y="105" class="v">0</text>
+<text x="322.0" y="105" class="s">failover and circuit breaker</text>
+<text x="24" y="162" class="h">Noisy neighbour</text>
+<text x="24" y="180" class="s">of the app's requests failed</text>
+<rect x="250" y="146" width="380.0" height="20" rx="3" fill="#D55E00"/>
+<text x="638.0" y="161" class="v">91%</text>
+<text x="700.0" y="161" class="s">request-rate limit</text>
+<rect x="250" y="174" width="2.0" height="20" rx="3" fill="#009E73"/>
+<text x="260.0" y="189" class="v">0%</text>
+<text x="322.0" y="189" class="s">token-rate limit</text>
+<text x="24" y="246" class="h">Budget of $1.00</text>
+<text x="24" y="264" class="s">spent over budget</text>
+<rect x="250" y="230" width="380.0" height="20" rx="3" fill="#D55E00"/>
+<text x="638.0" y="245" class="v">$4.01</text>
+<text x="700.0" y="245" class="s">check, then spend</text>
+<rect x="250" y="258" width="2.0" height="20" rx="3" fill="#009E73"/>
+<text x="260.0" y="273" class="v">$0.00</text>
+<text x="322.0" y="273" class="s">reserve, then settle</text>
+<text x="24" y="330" class="h">Burst of identical requests</text>
+<text x="24" y="348" class="s">provider calls</text>
+<rect x="250" y="314" width="380.0" height="20" rx="3" fill="#D55E00"/>
+<text x="638.0" y="329" class="v">600</text>
+<text x="700.0" y="329" class="s">cache</text>
+<rect x="250" y="342" width="38.0" height="20" rx="3" fill="#009E73"/>
+<text x="296.0" y="357" class="v">60</text>
+<text x="358.0" y="357" class="s">cache and coalescing</text>
+<text x="24" y="414" class="h">Callers hang up mid-stream</text>
+<text x="24" y="432" class="s">tokens generated</text>
+<rect x="250" y="398" width="380.0" height="20" rx="3" fill="#D55E00"/>
+<text x="638.0" y="413" class="v">40000</text>
+<text x="700.0" y="413" class="s">keep reading</text>
+<rect x="250" y="426" width="92.5" height="20" rx="3" fill="#009E73"/>
+<text x="350.5" y="441" class="v">9740</text>
+<text x="412.5" y="441" class="s">cancel upstream</text>
+</svg>

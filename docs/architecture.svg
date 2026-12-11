@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-label="tollgate architecture: callers send OpenAI-compatible requests through a chain of gates to one of several providers, and every request is settled in a ledger">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+      .h { font-size: 13px; font-weight: 600; }
+      .s { font-size: 11.5px; fill: #57606a; }
+      .t { font-size: 15px; font-weight: 600; }
+      .box { fill: #f6f8fa; stroke: #afb8c1; stroke-width: 1.2; rx: 8; }
+      .gate { fill: #e8f1fa; stroke: #0072b2; stroke-width: 1.4; rx: 6; }
+      .frame { fill: none; stroke: #afb8c1; stroke-width: 1.2; stroke-dasharray: 5 4; rx: 10; }
+      .down { fill: #fff1e5; stroke: #d55e00; stroke-width: 1.4; stroke-dasharray: 6 4; rx: 8; }
+      .line { stroke: #57606a; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+      .skip { stroke: #d55e00; stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="920" height="400" rx="10" fill="#ffffff"/>
+  <text x="24" y="32" class="t">One endpoint in front of every provider</text>
+
+  <rect class="box" x="24" y="96" width="130" height="150"/>
+  <text x="89" y="122" class="h" text-anchor="middle">Callers</text>
+  <text x="89" y="146" class="s" text-anchor="middle">search team</text>
+  <text x="89" y="164" class="s" text-anchor="middle">ads team</text>
+  <text x="89" y="182" class="s" text-anchor="middle">batch jobs</text>
+  <text x="89" y="212" class="s" text-anchor="middle">any OpenAI client,</text>
+  <text x="89" y="228" class="s" text-anchor="middle">one base URL</text>
+
+  <rect class="frame" x="196" y="60" width="494" height="222"/>
+  <text x="212" y="82" class="h">tollgate</text>
+
+  <rect class="gate" x="212" y="96" width="84" height="64"/>
+  <text x="254" y="122" class="h" text-anchor="middle">Auth</text>
+  <text x="254" y="142" class="s" text-anchor="middle">key → team</text>
+
+  <rect class="gate" x="308" y="96" width="84" height="64"/>
+  <text x="350" y="122" class="h" text-anchor="middle">Requests</text>
+  <text x="350" y="142" class="s" text-anchor="middle">per minute</text>
+
+  <rect class="gate" x="404" y="96" width="84" height="64"/>
+  <text x="446" y="122" class="h" text-anchor="middle">Cache</text>
+  <text x="446" y="142" class="s" text-anchor="middle">+ coalescing</text>
+
+  <rect class="gate" x="500" y="96" width="84" height="64"/>
+  <text x="542" y="122" class="h" text-anchor="middle">Tokens</text>
+  <text x="542" y="142" class="s" text-anchor="middle">reserve</text>
+
+  <rect class="gate" x="596" y="96" width="84" height="64"/>
+  <text x="638" y="122" class="h" text-anchor="middle">Budget</text>
+  <text x="638" y="142" class="s" text-anchor="middle">reserve</text>
+
+  <rect class="gate" x="404" y="196" width="276" height="64"/>
+  <text x="542" y="222" class="h" text-anchor="middle">Route</text>
+  <text x="542" y="242" class="s" text-anchor="middle">failover in order · circuit breaker per provider</text>
+
+  <rect class="box" x="212" y="196" width="180" height="64"/>
+  <text x="302" y="222" class="h" text-anchor="middle">Settle</text>
+  <text x="302" y="242" class="s" text-anchor="middle">real usage replaces reservations</text>
+
+  <rect class="down" x="736" y="96" width="160" height="64"/>
+  <text x="816" y="122" class="h" text-anchor="middle">Provider A</text>
+  <text x="816" y="142" class="s" text-anchor="middle">circuit open: skipped</text>
+
+  <rect class="box" x="736" y="196" width="160" height="64"/>
+  <text x="816" y="222" class="h" text-anchor="middle">Provider B</text>
+  <text x="816" y="242" class="s" text-anchor="middle">serves the request</text>
+
+  <rect class="box" x="212" y="316" width="180" height="60"/>
+  <text x="302" y="341" class="h" text-anchor="middle">Ledger</text>
+  <text x="302" y="360" class="s" text-anchor="middle">spend per team, on disk</text>
+
+  <rect class="box" x="404" y="316" width="276" height="60"/>
+  <text x="542" y="341" class="h" text-anchor="middle">/metrics · /v1/usage</text>
+  <text x="542" y="360" class="s" text-anchor="middle">requests, tokens, cost, cache, open circuits</text>
+
+  <path class="line" d="M154 128 H210"/>
+  <path class="line" d="M296 128 H306"/>
+  <path class="line" d="M392 128 H402"/>
+  <path class="line" d="M488 128 H498"/>
+  <path class="line" d="M584 128 H594"/>
+  <path class="line" d="M638 160 V194"/>
+  <path class="skip" d="M680 214 C708 214 708 128 734 128"/>
+  <path class="line" d="M680 236 H734" marker-start="url(#arrow)"/>
+  <path class="line" d="M404 228 H394"/>
+  <path class="line" d="M212 228 H156"/>
+  <path class="line" d="M302 260 V314"/>
+  <path class="line" d="M446 160 C446 180 330 176 318 194"/>
+  <text x="398" y="186" class="s">hit</text>
+</svg>
