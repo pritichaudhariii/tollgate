@@ -1,0 +1,44 @@
+{
+  "listen": ":8080",
+  "admin_key_sha256": "03094ab0848de14ce6bfcbda5ebefe036b90b3a2ea8ece820c35768d2c4d4ef7",
+  "providers": {
+    "mock": {
+      "base_url": "http://mockllm:9101/v1",
+      "timeout_ms": 30000,
+      "breaker": {
+        "failures": 5,
+        "cooldown_ms": 10000
+      }
+    }
+  },
+  "models": {
+    "fast": {
+      "targets": [
+        {
+          "provider": "mock",
+          "model": "mock-small",
+          "input_usd_per_mtok": 0.15,
+          "output_usd_per_mtok": 0.6
+        }
+      ]
+    }
+  },
+  "teams": {
+    "search": {
+      "key_sha256": [
+        "b4631cbab1f53f9d268a3875c36252b264dd6d1c357fb60b6fbc5be9da54533f"
+      ],
+      "models": [
+        "fast"
+      ],
+      "requests_per_min": 120,
+      "tokens_per_min": 100000,
+      "budget_usd": 5.0,
+      "budget_window": "day"
+    }
+  },
+  "cache": {
+    "enabled": true,
+    "ttl_seconds": 300
+  }
+}

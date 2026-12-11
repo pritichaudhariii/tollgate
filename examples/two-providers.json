@@ -1,0 +1,40 @@
+{
+  "listen": ":8080",
+  "admin_key_sha256": "03094ab0848de14ce6bfcbda5ebefe036b90b3a2ea8ece820c35768d2c4d4ef7",
+  "ledger_path": "/var/lib/tollgate/ledger.jsonl",
+  "providers": {
+    "openai": {
+      "base_url": "https://api.openai.com/v1",
+      "api_key": "${OPENAI_API_KEY}",
+      "timeout_ms": 60000,
+      "breaker": {"failures": 5, "cooldown_ms": 15000}
+    },
+    "gemini": {
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "api_key": "${GEMINI_API_KEY}",
+      "timeout_ms": 60000,
+      "breaker": {"failures": 5, "cooldown_ms": 15000}
+    }
+  },
+  "models": {
+    "fast": {
+      "max_passes": 2,
+      "backoff_ms": 200,
+      "targets": [
+        {"provider": "openai", "model": "gpt-4o-mini", "input_usd_per_mtok": 0.15, "output_usd_per_mtok": 0.60},
+        {"provider": "gemini", "model": "gemini-2.0-flash", "input_usd_per_mtok": 0.10, "output_usd_per_mtok": 0.40}
+      ]
+    }
+  },
+  "teams": {
+    "search": {
+      "key_sha256": ["b4631cbab1f53f9d268a3875c36252b264dd6d1c357fb60b6fbc5be9da54533f"],
+      "models": ["fast"],
+      "requests_per_min": 600,
+      "tokens_per_min": 400000,
+      "budget_usd": 50.00,
+      "budget_window": "day"
+    }
+  },
+  "cache": {"enabled": true, "ttl_seconds": 600, "max_entries": 50000, "scope": "team"}
+}
