@@ -1,0 +1,119 @@
+{
+ "outage": [
+  {
+   "strategy": "one provider, no gateway",
+   "requests": 900,
+   "succeeded": 600,
+   "mean_ms": 98.3,
+   "p50_ms": 22.27,
+   "p99_ms": 254.31,
+   "sent_to_dead_provider": 300
+  },
+  {
+   "strategy": "gateway: failover",
+   "requests": 900,
+   "succeeded": 900,
+   "mean_ms": 106.8,
+   "p50_ms": 24.16,
+   "p99_ms": 278.36,
+   "sent_to_dead_provider": 300
+  },
+  {
+   "strategy": "gateway: failover and circuit breaker",
+   "requests": 900,
+   "succeeded": 900,
+   "mean_ms": 32.6,
+   "p50_ms": 22.48,
+   "p99_ms": 276.72,
+   "sent_to_dead_provider": 30
+  }
+ ],
+ "noisy_neighbour": [
+  {
+   "limit": "none",
+   "app_requests": 120,
+   "app_succeeded": 3,
+   "batch_succeeded": 78,
+   "provider_throttled": 10087
+  },
+  {
+   "limit": "requests per second",
+   "app_requests": 120,
+   "app_succeeded": 11,
+   "batch_succeeded": 78,
+   "provider_throttled": 270
+  },
+  {
+   "limit": "tokens per second",
+   "app_requests": 120,
+   "app_succeeded": 120,
+   "batch_succeeded": 48,
+   "provider_throttled": 0
+  }
+ ],
+ "budget": [
+  {
+   "mode": "check the balance, then spend",
+   "requests": 200,
+   "admitted": 200,
+   "cap_usd": 1,
+   "spent_usd": 5.008,
+   "over_usd": 4.008
+  },
+  {
+   "mode": "reserve the worst case, then settle",
+   "requests": 200,
+   "admitted": 39,
+   "cap_usd": 1,
+   "spent_usd": 0.9766,
+   "over_usd": 0
+  }
+ ],
+ "cache": [
+  {
+   "config": "no cache",
+   "requests": 1200,
+   "provider_calls": 1200,
+   "spent_usd": 4.7064,
+   "saved_usd": 0
+  },
+  {
+   "config": "cache",
+   "requests": 1200,
+   "provider_calls": 600,
+   "spent_usd": 2.3532,
+   "saved_usd": 2.3532
+  },
+  {
+   "config": "cache and request coalescing",
+   "requests": 1200,
+   "provider_calls": 60,
+   "spent_usd": 0.2353,
+   "saved_usd": 4.4711
+  }
+ ],
+ "cancel": [
+  {
+   "config": "keep reading from the provider",
+   "streams": 100,
+   "tokens_read": 5000,
+   "tokens_generated": 40000,
+   "billed_usd": 1.209
+  },
+  {
+   "config": "cancel the provider request",
+   "streams": 100,
+   "tokens_read": 5000,
+   "tokens_generated": 9740,
+   "billed_usd": 0.2907
+  }
+ ],
+ "overhead": {
+  "requests": 3000,
+  "direct_p50_ms": 0.04,
+  "direct_p99_ms": 0.09,
+  "gateway_p50_ms": 0.11,
+  "gateway_p99_ms": 0.25,
+  "added_p50_ms": 0.07
+ }
+}
