@@ -1,0 +1,13 @@
+# The gateway in front of the mock provider: `docker compose up --build`,
+# then send requests to http://localhost:8080 with the key tg_demo_search.
+services:
+  mockllm:
+    build: .
+    entrypoint: ["mockllm", "-listen", "0.0.0.0:9101"]
+
+  tollgate:
+    build: .
+    depends_on: [mockllm]
+    ports: ["8080:8080"]
+    volumes:
+      - ./examples/compose.json:/etc/tollgate/tollgate.json:ro
